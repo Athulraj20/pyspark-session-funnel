@@ -1,0 +1,38 @@
+# PySpark | Ordered checkout funnels
+
+A shopper who pays before adding a product to the cart should not count as a conversion for that cart. This exercise reconstructs sessions from unordered click events and checks the sequence of actions.
+
+## Run
+
+Use Python 3.10 to 3.12 with Java 17. In a clean virtual environment run
+
+```sh
+python -m pip install pyspark==3.5.6
+python funnel.py
+```
+
+The script uses local Spark with two workers and synthetic SQL values. It performs no external reads or writes.
+
+## Read the output
+
+| Visitor | Session | Viewed | Added after view | Paid after add |
+|---|---:|---:|---:|---:|
+| A | 1 | 1 | 1 | 1 |
+| A | 2 | 1 | 0 | 0 |
+| B | 1 | 1 | 1 | 0 |
+| C | 1 | 1 | 1 | 1 |
+
+Two of four viewing sessions convert. B paid before adding. C waits exactly 30 minutes and stays in session. A waits 31 minutes and starts over. An exact duplicate must leave all four results unchanged.
+
+## Engineering decisions
+
+- Partition windows by visitor. Sort on event minute and source sequence to break ties.
+- Start a session when the prior gap exceeds 30 minutes. Track progress with cumulative flags using only earlier rows.
+- Run with `--plan` to inspect shuffles. In production, monitor hot visitor IDs and recompute affected sessions for late events. Salting the visitor key blindly would split ordered histories.
+- The input assumes non-null IDs and unique source sequence per visitor except exact duplicates. This measures session-level conversion across products. Product attribution would require a separate key.
+
+## Portfolio summary
+
+Implemented ordered funnel analytics in PySpark using partitioned windows and deterministic event ordering. Validated retries, timestamp ties and the inactivity threshold on a synthetic clickstream.
+
+All results use synthetic data. No production impact is claimed. Built for [Analyticliya](https://analyticliya.in/free-practice-tests).
