@@ -2,3 +2,5 @@
 !/.gitignore
 !/README.md
 !/funnel.py
+
+!/scale.py

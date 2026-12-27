@@ -2,6 +2,20 @@
 
 A shopper who pays before adding a product to the cart should not count as a conversion for that cart. This exercise reconstructs sessions from unordered click events and checks the sequence of actions.
 
+## Scale lab
+
+Run `python scale.py` after setup. Two partition layouts must produce identical totals. Of 100,000 visitors, 75,000 have a payment event but only 50,000 pay after adding. Ignoring order overstates conversion by 25 percentage points. The replay introduces 30,000 duplicate rows. The generated exit events are neutral.
+
+```mermaid
+flowchart LR
+  N0["330k events"]
+  N1["Exact replay removal"]
+  N2["Session windows"]
+  N3["Ordered stages"]
+  N4["Partition invariance"]
+  N0 --> N1 --> N2 --> N3 --> N4
+```
+
 ## Run
 
 Use Python 3.10 to 3.12 with Java 17. In a clean virtual environment run
