@@ -54,3 +54,5 @@ All results use synthetic data. No production impact is claimed. Built for [Anal
 ## Execution evidence
 
 Local Apache Spark 3.5.6 processed 330,000 input rows. Repartitioning to four and nine partitions produced identical funnel totals of 100,000 views, 100,000 adds and 50,000 ordered payments. These are counts of qualifying sessions, not raw clicks.
+
+[Hands-on tutorial — The one-minute gap that changes conversion](TUTORIAL.md)
