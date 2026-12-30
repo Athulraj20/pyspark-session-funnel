@@ -2,6 +2,8 @@
 
 A shopper who pays before adding a product to the cart should not count as a conversion for that cart. This exercise reconstructs sessions from unordered click events and checks the sequence of actions.
 
+**Try the edge case** — [What happens when a late event joins two sessions?](FIELD-NOTE.md) · Reproducible Python exercise
+
 ## Scale lab
 
 Run `python scale.py` after setup. Two partition layouts must produce identical totals. Of 100,000 visitors, 75,000 have a payment event but only 50,000 pay after adding. Ignoring order overstates conversion by 25 percentage points. The replay introduces 30,000 duplicate rows. The generated exit events are neutral.
